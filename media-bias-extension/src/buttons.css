@@ -1,0 +1,210 @@
+/* ═══════════════════════════════════════
+   Media Bias Detector — v5  (2段階ホバー / 黒グレー基調)
+   ═══════════════════════════════════════ */
+
+/* ── 記事にホバーで出るボタン行 ── */
+.mba-wrap {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  max-height: 0;
+  overflow: visible;
+  transition: opacity 0.2s ease, max-height 0.24s ease;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+.mba-wrap.mba-visible {
+  opacity: 1;
+  max-height: 96px;
+  pointer-events: auto;
+  padding: 6px 0 2px;
+}
+.mba-wrap.mba-tweet-wrap.mba-visible {
+  padding: 8px 0 2px;
+  border-top: 0.5px solid rgba(255,255,255,0.08);
+  margin-top: 6px;
+}
+
+/* ── トリガーボタン（バイアス分析 / ファクトチェック） ── */
+.mba-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 8px;
+  border: 0.5px solid rgba(255,255,255,0.12);
+  background: linear-gradient(180deg, #2a2a2e 0%, #1c1c20 100%);
+  color: #d8d8dc !important;
+  font-size: 12px !important;
+  font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  cursor: pointer;
+  text-decoration: none !important;
+  white-space: nowrap;
+  letter-spacing: 0.01em !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3), inset 0 0.5px 0 rgba(255,255,255,0.08);
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.mba-trigger:hover {
+  background: linear-gradient(180deg, #34343a 0%, #242428 100%);
+  border-color: rgba(255,255,255,0.2);
+  color: #fff !important;
+  text-decoration: none !important;
+}
+.mba-trigger:active { transform: scale(0.97); }
+
+.mba-trigger-icon {
+  font-size: 11px;
+  font-style: normal;
+  opacity: 0.85;
+}
+.mba-trigger-caret {
+  font-size: 8px;
+  font-style: normal;
+  opacity: 0.5;
+  margin-left: 1px;
+  transition: transform 0.18s;
+}
+.mba-trigger:hover .mba-trigger-caret { transform: translateY(1px); opacity: 0.8; }
+
+/* ── サブメニュー（AI 5択） — fixed配置でJSが座標制御 ── */
+.mba-submenu {
+  position: fixed;
+  min-width: 210px;
+  background: rgba(24, 24, 28, 0.98);
+  border: 0.5px solid rgba(255,255,255,0.14);
+  border-radius: 11px;
+  padding: 5px;
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.7),
+    0 4px 12px rgba(0,0,0,0.5),
+    inset 0 0.5px 0 rgba(255,255,255,0.08);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px) scale(0.97);
+  transform-origin: top left;
+  transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.34,1.3,0.64,1), visibility 0.16s;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+.mba-submenu.mba-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.mba-submenu.mba-flip-up { transform-origin: bottom left; }
+
+/* ── サブメニュー内の各AI行 ── */
+.mba-ai-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 7px 9px !important;
+  border-radius: 7px !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: background 0.12s !important;
+  box-sizing: border-box !important;
+}
+.mba-ai-item:hover {
+  background: rgba(255,255,255,0.09) !important;
+  text-decoration: none !important;
+}
+.mba-ai-item:active { background: rgba(255,255,255,0.14) !important; }
+
+.mba-ai-icon {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  font-style: normal !important;
+  flex-shrink: 0 !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+
+.mba-ai-text { display: flex !important; flex-direction: column !important; gap: 2px !important; flex: 1 !important; }
+.mba-ai-name {
+  font-size: 12px !important;
+  font-family: -apple-system, 'SF Pro Text', sans-serif !important;
+  font-weight: 500 !important;
+  color: #e4e4e8 !important;
+  line-height: 1 !important;
+}
+.mba-ai-desc {
+  font-size: 10px !important;
+  font-family: -apple-system, 'SF Pro Text', sans-serif !important;
+  color: #7a7a82 !important;
+  line-height: 1 !important;
+}
+
+/* セパレーター（AI群と検索群の間） */
+.mba-ai-sep {
+  height: 0.5px !important;
+  background: rgba(255,255,255,0.1) !important;
+  margin: 4px 8px !important;
+}
+
+/* ── フローティングバー（記事ページ） ── */
+.mba-floating {
+  position: fixed !important;
+  bottom: 28px !important;
+  right: 28px !important;
+  z-index: 2147483646 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: rgba(22, 22, 26, 0.85) !important;
+  border: 0.5px solid rgba(255,255,255,0.14) !important;
+  border-radius: 14px !important;
+  padding: 9px 12px !important;
+  backdrop-filter: blur(20px) saturate(1.7) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.7) !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55), inset 0 0.5px 0 rgba(255,255,255,0.08) !important;
+  animation: mba-float-in 0.3s cubic-bezier(0.34,1.3,0.64,1) !important;
+}
+@keyframes mba-float-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.mba-floating .mba-wrap {
+  opacity: 1 !important; max-height: none !important; pointer-events: auto !important;
+  padding: 0 !important;
+  flex-wrap: wrap !important;
+  max-width: 260px !important;
+}
+.mba-floating-label {
+  font-size: 10px !important;
+  font-family: 'SF Mono', monospace !important;
+  color: #55555f !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  padding-right: 8px !important;
+  border-right: 0.5px solid rgba(255,255,255,0.1) !important;
+  user-select: none !important;
+}
+.mba-floating-close {
+  width: 18px !important; height: 18px !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,0.08) !important;
+  border: none !important; color: #77777f !important;
+  font-size: 11px !important; cursor: pointer !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  transition: background 0.15s !important; line-height: 1 !important;
+  font-family: sans-serif !important; margin-left: 2px !important;
+}
+.mba-floating-close:hover { background: rgba(255,255,255,0.16) !important; color: #ccc !important; }

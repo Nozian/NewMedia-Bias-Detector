@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>メディアバイアス検出器</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 280px;
+      background: #0a0a0f;
+      color: #e0e0f0;
+      font-family: -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: 12px;
+    }
+    .header {
+      background: #0f0f1a;
+      border-bottom: 1px solid #1e1e35;
+      padding: 12px 16px;
+    }
+    .header-sub {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: #3a3a5a;
+      font-family: monospace;
+      margin-bottom: 3px;
+    }
+    .header-title { font-size: 15px; font-weight: 500; color: #c8c8f0; }
+    .badge {
+      display: inline-block;
+      font-size: 9px;
+      font-family: monospace;
+      background: #1a2a1a;
+      color: #60a060;
+      border: 1px solid #2a4a2a;
+      border-radius: 2px;
+      padding: 2px 6px;
+      margin-top: 5px;
+    }
+
+    .body { padding: 14px 16px; }
+
+    .site-list { margin-bottom: 14px; }
+    .site-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid #141420;
+      font-size: 11px;
+      color: #7070a0;
+    }
+    .site-row:last-child { border-bottom: none; }
+    .site-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #3a3a8a;
+      flex-shrink: 0;
+    }
+    .site-dot.active { background: #60c060; }
+
+    .desc {
+      font-size: 10px;
+      color: #4a4a6a;
+      line-height: 1.6;
+      font-family: monospace;
+      margin-bottom: 12px;
+    }
+
+    .analyze-btn {
+      width: 100%;
+      padding: 10px;
+      background: #1e1e5a;
+      color: #a0a0d0;
+      border: 1px solid #3a3a8a;
+      border-radius: 3px;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      font-family: monospace;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .analyze-btn:hover:not(:disabled) { background: #2a2a7a; color: #c8c8f0; }
+    .analyze-btn:disabled { background: #1a1a2e; color: #3a3a5a; border-color: #2a2a4a; cursor: not-allowed; }
+
+    .status {
+      font-size: 10px; font-family: monospace;
+      color: #6060a0; margin-top: 8px; line-height: 1.5;
+    }
+    .status.error {
+      color: #f87171; background: #1a0a0a;
+      border: 1px solid #3a1a1a; border-radius: 3px; padding: 8px 10px;
+    }
+    .status.success { color: #60c060; }
+
+    .footer {
+      padding: 8px 16px;
+      border-top: 1px solid #1a1a2a;
+      font-size: 9px; color: #2a2a4a; font-family: monospace; line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-sub">MEDIA ANALYSIS</div>
+  <div class="header-title">バイアス検出器</div>
+  <div class="badge">✓ 無料 · APIキー不要 · ChatGPT連携</div>
+</div>
+
+<div class="body">
+  <div class="site-list">
+    <div class="site-row"><div class="site-dot active"></div>Google ニュース — ボタン自動表示</div>
+    <div class="site-row"><div class="site-dot active"></div>Yahoo! ニュース — ボタン自動表示</div>
+    <div class="site-row"><div class="site-dot active"></div>X (Twitter) — ボタン自動表示</div>
+    <div class="site-row"><div class="site-dot active"></div>Google 検索結果 — ボタン自動表示</div>
+  </div>
+
+  <div class="desc">
+    上記サイトでは各記事に「バイアス分析」「ファクトチェック」ボタンが自動表示されます。<br><br>
+    今開いているページを分析したい場合は↓
+  </div>
+
+  <button class="analyze-btn" id="analyzeBtn">ANALYZE THIS PAGE → ChatGPT</button>
+  <div class="status" id="status" style="display:none;"></div>
+</div>
+
+<div class="footer">
+  ※ ChatGPTの無料アカウントで使用できます<br>
+  ※ AI分析は参考情報です
+</div>
+
+<script src="src/popup.js"></script>
+</body>
+</html>

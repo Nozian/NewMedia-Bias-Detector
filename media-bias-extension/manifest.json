@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "メディアバイアス検出器",
+  "version": "3.1.0",
+  "description": "ニュース一覧にホバーでバイアス分析・ファクトチェックボタンを表示。Xの投稿はGrokで分析（無料）",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://news.google.com/*",
+        "https://news.yahoo.co.jp/*",
+        "https://twitter.com/*",
+        "https://x.com/*",
+        "https://www.google.com/search*"
+      ],
+      "js": ["src/injector.js"],
+      "css": ["src/buttons.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.sankei.com/*",
+        "https://*.asahi.com/*",
+        "https://*.mainichi.jp/*",
+        "https://*.yomiuri.co.jp/*",
+        "https://www3.nhk.or.jp/*",
+        "https://www.nhk.or.jp/*",
+        "https://*.nikkei.com/*",
+        "https://*.jiji.com/*",
+        "https://*.reuters.com/*",
+        "https://*.bbc.com/*",
+        "https://*.huffingtonpost.jp/*",
+        "https://*.47news.jp/*",
+        "https://*.tokyo-np.co.jp/*",
+        "https://*.bunshun.jp/*",
+        "https://*.president.jp/*",
+        "https://*.newsweekjapan.jp/*",
+        "https://*.forbesjapan.com/*"
+      ],
+      "js": ["src/injector.js"],
+      "css": ["src/buttons.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
